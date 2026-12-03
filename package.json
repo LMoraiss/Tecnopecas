@@ -1,0 +1,12 @@
+{
+  "name": "tecnopecas",
+  "version": "1.0.0",
+  "description": "Sistema local de estoque e ordens de serviço para assistência técnica de eletrodomésticos",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "lint": "node --check src/index.js && node --check src/services/stockService.js && node --check src/services/serviceOrderService.js && node --check src/repositories/jsonRepository.js",
+    "check": "npm run lint && npm test"
+  }
+}
