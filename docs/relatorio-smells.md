@@ -24,9 +24,11 @@ A função passou a ser utilizada nas comparações de códigos durante o cadast
 
 ## 3. Testes realizados
 
-No arquivo `test/stockService.test.js`, foram adicionados testes para verificar códigos duplicados com diferenças entre maiúsculas e minúsculas e a localização de peças com espaços extras.
+No arquivo `test/stockService.test.js`, foi adicionado um teste para verificar a localização de peças com espaços extras no código durante uma movimentação de estoque.
 
-O teste de movimentação verifica uma peça com 5 unidades, realiza uma saída de 2 unidades utilizando o código com espaços extras e confirma o saldo final de 3 unidades.
+O teste utiliza uma peça com 5 unidades, realiza uma saída de 2 unidades utilizando o código com espaços extras e confirma o saldo final de 3 unidades.
+
+O teste de códigos duplicados com diferenças entre maiúsculas e minúsculas já existia e também foi utilizado para verificar a manutenção do comportamento após a refatoração.
 
 ## 4. Revisão pelo agente
 

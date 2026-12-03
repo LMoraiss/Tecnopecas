@@ -57,7 +57,7 @@ O comando `npm run check` executa a verificação de sintaxe e os testes automat
 - [Relatório de smells](docs/relatorio-smells.md)
 - [Definição de pronto](docs/definicao-de-pronto.md)
 
-# Definição de pronto
+## Definição de pronto
 
 Uma história só pode ser considerada pronta quando atende a todos os seguintes critérios:
 

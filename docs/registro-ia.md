@@ -1,6 +1,6 @@
-# Registro de uso de IA
+﻿# Registro de uso de IA
 
-Este documento registra as principais utilizações de IA durante o desenvolvimento do TechnoPeças. As sugestões foram analisadas pelo aluno antes de serem incorporadas ao projeto.
+Este documento registra as principais utilizações de IA durante o desenvolvimento do TecnoPeças. As sugestões foram analisadas pelo aluno antes de serem incorporadas ao projeto.
 
 | Data | Tarefa | Pedido feito | Resultado aceito/rejeitado/corrigido e motivo | Consumo aproximado |
 |---|---|---|---|---|
