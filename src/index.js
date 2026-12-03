@@ -17,10 +17,10 @@ function ask(question) {
 }
 
 async function main() {
-  console.log('\\n=== TecnoPeças ===');
+  console.log('\n=== TecnoPeças ===');
   let running = true;
   while (running) {
-    console.log('\\n1 Cadastrar peça | 2 Listar peças | 3 Entrada | 4 Saída');
+    console.log('\n1 Cadastrar peça | 2 Listar peças | 3 Entrada | 4 Saída');
     console.log('5 Abrir ordem | 6 Listar ordens | 7 Atualizar status | 8 Registrar peça usada | 0 Sair');
     const option = await ask('Escolha: ');
     try {
