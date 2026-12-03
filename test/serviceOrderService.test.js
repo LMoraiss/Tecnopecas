@@ -29,6 +29,46 @@ test('RN-05 não permite voltar status', () => {
   assert.throws(() => service.updateStatus(1, 'Recebida'), /próximo status/);
 });
 
+test('RN-05 permite avançar para o próximo status', () => {
+  const repo = memoryRepository([
+    {
+      id: 1,
+      customer: 'Ana',
+      appliance: 'Fogão',
+      reportedDefect: 'Falha',
+      status: 'Recebida',
+      partsUsed: []
+    }
+  ]);
+
+  const service = new ServiceOrderService(repo, {});
+  const order = service.updateStatus(1, 'Em diagnóstico');
+
+  assert.equal(order.status, 'Em diagnóstico');
+});
+
+test('RN-05 não permite pular etapas do atendimento', () => {
+  const repo = memoryRepository([
+    {
+      id: 1,
+      customer: 'Ana',
+      appliance: 'Fogão',
+      reportedDefect: 'Falha',
+      status: 'Recebida',
+      partsUsed: []
+    }
+  ]);
+
+  const service = new ServiceOrderService(repo, {});
+
+  assert.throws(
+    () => service.updateStatus(1, 'Entregue'),
+    /próximo status/
+  );
+
+  assert.equal(service.listOrders()[0].status, 'Recebida');
+});
+
 test('RF-08 registra peça e desconta estoque', () => {
   const stock = new StockService(memoryRepository([{ id: 1, name: 'Válvula', code: 'VAL1', quantity: 4 }]));
   const orderRepo = memoryRepository([{ id: 1, customer: 'Ana', appliance: 'Fogão', reportedDefect: 'Falha', status: 'Em reparo', partsUsed: [] }]);
