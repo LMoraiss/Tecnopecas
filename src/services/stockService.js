@@ -1,3 +1,8 @@
+
+function normalizeCode(code) {
+  return code.trim().toLowerCase();
+}
+
 class StockService {
   constructor(repository) {
     this.repository = repository;
@@ -15,7 +20,7 @@ class StockService {
     }
 
     const parts = this.repository.getAll();
-    if (parts.some(part => part.code.toLowerCase() === code.trim().toLowerCase())) {
+    if (parts.some(part => normalizeCode(part.code) === normalizeCode(code))) {
       throw new Error('Já existe uma peça com este código.');
     }
 
@@ -39,7 +44,7 @@ class StockService {
     }
 
     const parts = this.repository.getAll();
-    const part = parts.find(item => item.code.toLowerCase() === code.toLowerCase());
+    const part = parts.find(item => normalizeCode(item.code) === normalizeCode(code));
     if (!part) throw new Error('Peça não encontrada.');
 
     if (operation === 'saida' && amount > part.quantity) {

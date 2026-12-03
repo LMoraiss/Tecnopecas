@@ -40,3 +40,17 @@ test('rejeita movimentação com quantidade zero', () => {
   const service = new StockService(memoryRepository([{ id: 1, name: 'Peça', code: 'P1', quantity: 2 }]));
   assert.throws(() => service.changeQuantity('P1', 0, 'saida'), /maior que zero/);
 });
+
+test('RF-04 localiza peça mesmo com espaços extras no código', () => {
+  const service = new StockService(
+    memoryRepository([
+      { id: 1, name: 'Resistência', code: 'RES1', quantity: 5 }
+    ])
+  );
+
+  service.changeQuantity(' RES1 ', 2, 'saida');
+
+  const parts = service.listParts();
+
+  assert.equal(parts[0].quantity, 3);
+});
