@@ -1,9 +1,10 @@
 # Definição de pronto
 
-Uma história só pode ser marcada como concluída quando:
-- [ ] Os critérios de aceitação estão implementados.
-- [ ] As regras de negócio relacionadas estão validadas.
-- [ ] Há testes para o caminho válido e para pelo menos um caso recusado.
-- [ ] `npm run check` foi executado e passou.
-- [ ] A documentação foi atualizada, se necessário.
-- [ ] O PR contém autorrevisão do aluno e vínculo com HU/RF.
+Uma história só pode ser considerada pronta quando atende a todos os seguintes critérios:
+
+1. Os critérios de aceitação definidos na especificação foram implementados.
+2. Os cenários válidos e inválidos relacionados à história possuem testes automatizados.
+3. Os testes automatizados e a verificação de sintaxe são executados sem falhas.
+4. Os dados são persistidos corretamente e permanecem disponíveis após reiniciar o sistema.
+5. A implementação respeita a arquitetura e as decisões registradas no ADR.
+6. O Pull Request possui descrição relacionada ao requisito, autorrevisão registrada e verificações da CI aprovadas.
